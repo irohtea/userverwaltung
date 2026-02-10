@@ -1,0 +1,31 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<div class="example-wrapper">
+    <h1>Welcome {{ app.user.userIdentifier }} 👋</h1>
+
+    <p class="text-muted">
+        You are logged in as <strong>{{ app.user.userIdentifier }}</strong>
+    </p>
+
+    {% if is_granted('ROLE_ADMIN') %}
+        <div class="alert alert-success mt-3">
+            You have administrator access.
+        </div>
+
+        <a href="{{ path('admin_users_index') }}" class="btn btn-primary mt-2">
+            Manage Users
+        </a>
+    {% else %}
+        <div class="alert alert-warning mt-3">
+            You need <strong>admin role</strong> to edit users.
+        </div>
+    {% endif %}
+
+    <form method="post" action="{{ path('app_logout') }}" class="mt-4">
+        <button class="btn btn-danger">Logout</button>
+    </form>
+</div>
+{% endblock %}

@@ -1,5 +1,5 @@
 
-###> symfony/framework-bundle ###
+### Symfony ###
 /.env.local
 /.env.local.php
 /.env.*.local
@@ -7,14 +7,28 @@
 /public/bundles/
 /var/
 /vendor/
-###< symfony/framework-bundle ###
 
-###> phpunit/phpunit ###
+### Database ###
+*.sql
+database.sql
+
+### PHPUnit ###
 /phpunit.xml
 /.phpunit.cache/
-###< phpunit/phpunit ###
 
-###> symfony/asset-mapper ###
+### Assets ###
 /public/assets/
 /assets/vendor/
-###< symfony/asset-mapper ###
+
+### Node ###
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+### IDE ###
+.idea/
+.vscode/
+
+### OS ###
+.DS_Store
+Thumbs.db
